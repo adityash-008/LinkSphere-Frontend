@@ -21,3 +21,7 @@
 - Login and see if ur data is coming properly in the store
 - Navbar should update as soon as user logged in
 - Refactor the code
+
+-Should not access other route until user is login
+- If token is not present, redirect to login page
+- 
