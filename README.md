@@ -10,3 +10,14 @@
 - Create BrowserRouter > Routes > Route=/ Body > RouteChildren
 - Create an Outlet in your Body Component
 - Create a footer Component
+
+-Create a Login Page
+- Install axios
+- Install cors in backend => add middleware with config. => origin, credentials
+- Whenever u are making a api call then set credentials: true in axios
+- Install React+Redux Toolkit
+ => Configure store => Provider => CreateSlice => addReducer to Store
+- Add redux devtools in chrome
+- Login and see if ur data is coming properly in the store
+- Navbar should update as soon as user logged in
+- Refactor the code
