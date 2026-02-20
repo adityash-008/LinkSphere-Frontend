@@ -3,13 +3,14 @@ import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import {BASE_URL} from '../utils/constants'
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {removeUser} from '../utils/userSlice'
 
 const NavBar = () => {
   const user = useSelector((store) => store.user)
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [cachedPreview, setCachedPreview] = useState("");
 
   const dropdownRef = useRef(null);
   const handleLogOut = async (e) => {
@@ -28,6 +29,24 @@ const NavBar = () => {
   }
 
   const defaultProfileImg = "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp";
+  const previewStorageKey = user?._id
+    ? `devtinder_profile_preview_${user._id}`
+    : user?.email
+      ? `devtinder_profile_preview_${user.email}`
+      : "devtinder_profile_preview_guest";
+
+  useEffect(() => {
+    const cached = localStorage.getItem(previewStorageKey) || "";
+    setCachedPreview(cached);
+  }, [previewStorageKey]);
+
+  const dbAvatar = user?.photoURL || user?.photoUrl || user?.profileImage || "";
+  const isPlaceholderAvatar =
+    !dbAvatar ||
+    dbAvatar.includes("creditcard.webp");
+  const avatarSrc = isPlaceholderAvatar
+    ? (cachedPreview || defaultProfileImg)
+    : dbAvatar;
 
   return (
     <div className="navbar bg-base-300 shadow-sm">
@@ -47,7 +66,7 @@ const NavBar = () => {
                 <div className="w-10 rounded-full">
                   <img
                     alt="User profile"
-                    src={user.profileImage ? user.profileImage : defaultProfileImg}
+                    src={avatarSrc}
                   />
                 </div>
               </div>
@@ -58,7 +77,7 @@ const NavBar = () => {
               >
                 <li>
                   <Link
-                    to="/profile"
+                    to="/profile/edit"
                     className="menu-item justify-between hover:bg-base-200 hover:text-primary"
                     style={{ display: 'block', width: '100%' }}
                   >

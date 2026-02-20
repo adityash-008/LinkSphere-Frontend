@@ -25,3 +25,5 @@
 -Should not access other route until user is login
 - If token is not present, redirect to login page
 - LogOut Feature
+- Get the feed and add the feed in the store
+- Build the user card on the feed

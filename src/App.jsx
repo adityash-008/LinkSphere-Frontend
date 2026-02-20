@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Body from "./components/Body";
 import Login from "./components/Login";
 import Profile from "./components/Profile";
@@ -15,7 +15,8 @@ function App() {
           
           <Route path="/" element={<Feed />} />
           <Route path="login" element={<Login />} />
-          <Route path="profile" element={<Profile />} />
+          <Route path="profile" element={<Navigate to="/profile/edit" replace />} />
+          <Route path="profile/edit" element={<Profile />} />
         </Route>
       </Routes>
     </Provider>
