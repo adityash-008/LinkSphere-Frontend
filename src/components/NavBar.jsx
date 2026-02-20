@@ -1,9 +1,32 @@
+import axios from 'axios';
 import React from 'react'  
-import { useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link, useNavigate } from 'react-router-dom';
+import {BASE_URL} from '../utils/constants'
+import { useRef } from 'react';
+import {removeUser} from '../utils/userSlice'
 
 const NavBar = () => {
   const user = useSelector((store) => store.user)
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const dropdownRef = useRef(null);
+  const handleLogOut = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post(BASE_URL + "/logout", {}, { withCredentials: true });
+      // Close dropdown after logout
+      if (dropdownRef.current) {
+        dropdownRef.current.blur();
+      }
+      dispatch(removeUser());
+      return navigate('/login')
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
   const defaultProfileImg = "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp";
 
   return (
@@ -28,26 +51,41 @@ const NavBar = () => {
                   />
                 </div>
               </div>
+              <ul
+                tabIndex="-1"
+                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-2 w-52 p-2 shadow left-1/2 -translate-x-1/2"
+                style={{ minWidth: '10rem' }}
+              >
+                <li>
+                  <Link
+                    to="/profile"
+                    className="menu-item justify-between hover:bg-base-200 hover:text-primary"
+                    style={{ display: 'block', width: '100%' }}
+                  >
+                    Profile
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    className="menu-item hover:bg-base-200 hover:text-primary"
+                    style={{ display: 'block', width: '100%' }}
+                  >
+                    Settings
+                  </a>
+                </li>
+                <li>
+                  <button
+                    ref={dropdownRef}
+                    onClick={handleLogOut}
+                    className="menu-item w-full text-left bg-transparent border-none p-2 hover:bg-base-200 hover:text-primary cursor-pointer"
+                    style={{ outline: 'none' }}
+                  >
+                    Logout
+                  </button>
+                </li>
+              </ul>
             </>
           )}
-          <ul
-            tabIndex="-1"
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-2 w-52 p-2 shadow left-1/2 -translate-x-1/2"
-            style={{minWidth: '10rem'}}
-          >
-            <li>
-              <Link to="/profile" className="justify-between">
-                Profile
-                
-              </Link>
-            </li>
-            <li>
-              <a>Settings</a>
-            </li>
-            <li>
-              <a>Logout</a>
-            </li>
-          </ul>
         </div>
       </div>
     </div>

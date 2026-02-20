@@ -10,11 +10,12 @@ const Login = () => {
 
   const [email, setEmail] = useState();
   const [password, setPassword] = useState();
+  const [error, setError] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const handleLogin = async () =>{
-    
+    setError("");
     try {
       const res = await axios.post(BASE_URL + '/login',{
         email,
@@ -23,6 +24,7 @@ const Login = () => {
       dispatch(addUser(res.data))
       return navigate('/');
     } catch (err) {
+      setError("Invalid credentials");
       console.error(err); 
     }
   }
@@ -99,15 +101,12 @@ const Login = () => {
                   onChange={e => setPassword(e.target.value)}
                 />
               </label>
-              <p className="validator-hint hidden">
-                Must be more than 8 characters, including
-                <br />
-                At least one number <br />
-                At least one lowercase letter <br />
-                At least one uppercase letter
-              </p>
+              {/* Password requirements hint removed to avoid showing on login error */}
             </div>
           </div>
+          {error && (
+            <div className="text-red-500 text-center mb-2">{error}</div>
+          )}
           <div className="card-actions justify-center">
             <button className="btn btn-primary" onClick={handleLogin}>Login</button>
           </div>
