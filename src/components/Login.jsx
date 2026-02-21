@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { addUser } from "../utils/userSlice";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { BASE_URL } from "../utils/constants";
 
 
@@ -110,6 +110,12 @@ const Login = () => {
           <div className="card-actions justify-center">
             <button className="btn btn-primary" onClick={handleLogin}>Login</button>
           </div>
+          <p className="text-center text-sm mt-2">
+            New user?{" "}
+            <Link to="/signup" className="link link-primary">
+              Signup
+            </Link>
+          </p>
         </div>
       </div>
     </div>

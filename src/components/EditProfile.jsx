@@ -45,6 +45,7 @@ const EditProfile = () => {
       const result = typeof reader.result === "string" ? reader.result : "";
       if (!result) return;
       setLocalPreview(result);
+      setForm((prev) => ({ ...prev, photo: result }));
       localStorage.setItem(previewStorageKey, result);
     };
     reader.readAsDataURL(file);

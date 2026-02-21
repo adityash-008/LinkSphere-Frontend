@@ -1,7 +1,7 @@
 import axios from "axios";
 import Footer from "./Footer";
 import NavBar from "./NavBar";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { BASE_URL } from "../utils/constants";
 import { addUser } from "../utils/userSlice";
 import { useDispatch } from "react-redux";
@@ -10,6 +10,7 @@ import { useEffect } from "react";
 const Body = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const fetchUser = async () => {
     try {
@@ -19,7 +20,9 @@ const Body = () => {
       dispatch(addUser(res.data));
     } catch (err) {
       if (err.response?.status === 401) {
-        navigate('/login');
+        if (location.pathname !== "/login" && location.pathname !== "/signup") {
+          navigate('/login');
+        }
       }
       console.error(err)
     }
@@ -27,7 +30,7 @@ const Body = () => {
 
     useEffect(()=>{
       fetchUser();
-    },[])
+    },[location.pathname])
   return (
     <div>
       <NavBar />

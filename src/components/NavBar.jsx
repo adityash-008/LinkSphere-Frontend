@@ -53,7 +53,25 @@ const NavBar = () => {
       <div className="flex-1">
         <Link to="/" className="btn btn-ghost text-xl">DevTinder</Link>
       </div>
-      <div className="flex gap-2">
+      <div className="flex-1 flex justify-center">
+        {user && (
+          <div className="inline-flex rounded-full border border-primary overflow-hidden shadow-sm">
+            <Link
+              to="/connections"
+              className="px-4 py-2 text-sm font-medium text-primary hover:bg-primary hover:text-primary-content transition-colors"
+            >
+              Connections
+            </Link>
+            <Link
+              to="/requests"
+              className="px-4 py-2 text-sm font-medium text-primary border-l border-primary hover:bg-primary hover:text-primary-content transition-colors"
+            >
+              Requests
+            </Link>
+          </div>
+        )}
+      </div>
+      <div className="flex-1 flex justify-end">
         <div className="dropdown dropdown-bottom dropdown-end mx-6 flex items-center gap-2">
           {user && (
             <>

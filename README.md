@@ -27,3 +27,5 @@
 - LogOut Feature
 - Get the feed and add the feed in the store
 - Build the user card on the feed
+- Edit profile picture
+- See all my Connections
