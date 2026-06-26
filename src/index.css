@@ -1,2 +1,103 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+:root {
+  font-family: "Plus Jakarta Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #020617;
+  color: #e2e8f0;
+}
+
+[data-theme="light"] body {
+  background-color: #edf4ff;
+}
+
+[data-theme="light"] .text-slate-100 {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .text-slate-200 {
+  color: #1e293b !important;
+}
+
+[data-theme="light"] .text-slate-300 {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .text-slate-400 {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .text-slate-500 {
+  color: #64748b !important;
+}
+
+[data-theme="light"] .bg-black\/40 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+[data-theme="light"] .bg-black\/30 {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+}
+
+[data-theme="light"] .bg-slate-900\/70,
+[data-theme="light"] .bg-slate-900\/60 {
+  background-color: rgba(248, 250, 252, 0.95) !important;
+}
+
+[data-theme="light"] .bg-slate-950,
+[data-theme="light"] .bg-slate-900 {
+  background-color: #f8fafc !important;
+}
+
+[data-theme="light"] .bg-\[\#050506\],
+[data-theme="light"] .bg-\[\#17181d\] {
+  background-color: #ffffff !important;
+}
+
+[data-theme="light"] .border-slate-800,
+[data-theme="light"] .border-slate-800\/80 {
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="light"] .border-slate-700 {
+  border-color: #d1d5db !important;
+}
+
+[data-theme="light"] .border-slate-700\/80 {
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="light"] .bg-slate-900\/60 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+}
+
+[data-theme="light"] .action-ignore {
+  border-color: #fca5a5 !important;
+  background-color: #fef2f2 !important;
+  color: #b91c1c !important;
+}
+
+[data-theme="light"] .action-ignore:hover {
+  background-color: #fee2e2 !important;
+}
+
+[data-theme="light"] .action-interest {
+  border-color: #6ee7b7 !important;
+  background-color: #ecfdf5 !important;
+  color: #047857 !important;
+}
+
+[data-theme="light"] .action-interest:hover {
+  background-color: #d1fae5 !important;
+}
+
+[data-theme="light"] .requests-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 251, 255, 0.88)) !important;
+  border-color: #c7d8ee !important;
+  box-shadow: 0 14px 36px rgba(37, 99, 235, 0.1) !important;
+}

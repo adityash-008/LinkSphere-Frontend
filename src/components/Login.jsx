@@ -5,114 +5,77 @@ import { useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { BASE_URL } from "../utils/constants";
 
-
 const Login = () => {
-
-  const [email, setEmail] = useState();
-  const [password, setPassword] = useState();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const handleLogin = async () =>{
+  const handleLogin = async () => {
     setError("");
     try {
-      const res = await axios.post(BASE_URL + '/login',{
-        email,
-        password
-      },{withCredentials: true});
-      dispatch(addUser(res.data))
-      return navigate('/');
+      setLoading(true);
+      const res = await axios.post(
+        BASE_URL + "/login",
+        { email, password },
+        { withCredentials: true }
+      );
+      dispatch(addUser(res.data));
+      navigate("/");
     } catch (err) {
       setError("Invalid credentials");
-      console.error(err); 
+      console.error(err);
+    } finally {
+      setLoading(false);
     }
-  }
+  };
 
   return (
-    <div className="flex justify-center my-15">
-      <div className="card bg-base-300 w-96 shadow-sm">
-        <div className="card-body">
-          <h2 className="card-title justify-center">Login</h2>
-          <div className="justify-center py-5">
-            {/* Email Field */}
-            <div className="mb-5">
-              <label className="input validator">
-                <svg
-                  className="h-[1em] opacity-50"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                >
-                  <g
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                    strokeWidth="2.5"
-                    fill="none"
-                    stroke="currentColor"
-                  >
-                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                  </g>
-                </svg>
-                <input
-                  type="email"
-                  placeholder="Email-ID"
-                  required
-                  value={email || ""}
-                  onChange={e => setEmail(e.target.value)}
-                />
-              </label>
-              <div className="validator-hint hidden">
-                Enter valid email address
-              </div>
-            </div>
-            {/* Password Field */}
+    <div className="min-h-[70vh] flex items-center justify-center px-4 py-10">
+      <div className="w-full max-w-xl border border-slate-800 rounded-2xl bg-[#050506] shadow-[0_10px_60px_rgba(0,0,0,0.6)]">
+        <div className="p-6 sm:p-8">
+          <h2 className="text-3xl font-semibold text-slate-100">Welcome back</h2>
+          <p className="text-slate-400 mt-2 text-sm sm:text-base">Login to continue to your account.</p>
+
+          <div className="mt-8 space-y-5">
             <div>
-              <label className="input validator">
-                <svg
-                  className="h-[1em] opacity-50"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                >
-                  <g
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                    strokeWidth="2.5"
-                    fill="none"
-                    stroke="currentColor"
-                  >
-                    <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path>
-                    <circle
-                      cx="16.5"
-                      cy="7.5"
-                      r=".5"
-                      fill="currentColor"
-                    ></circle>
-                  </g>
-                </svg>
-                <input
-                  type="password"
-                  required
-                  placeholder="Password"
-                  minLength="8"
-                  pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
-                  title="Must be more than 8 characters, including number, lowercase letter, uppercase letter"
-                  value={password || ""}
-                  onChange={e => setPassword(e.target.value)}
-                />
-              </label>
-              {/* Password requirements hint removed to avoid showing on login error */}
+              <label className="block text-sm font-medium text-slate-200 mb-2">Email Address</label>
+              <input
+                type="email"
+                className="input w-full bg-[#17181d] border border-slate-700 text-slate-100 placeholder:text-slate-500"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-200 mb-2">Password</label>
+              <input
+                type="password"
+                className="input w-full bg-[#17181d] border border-slate-700 text-slate-100 placeholder:text-slate-500"
+                placeholder="********"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
             </div>
           </div>
-          {error && (
-            <div className="text-red-500 text-center mb-2">{error}</div>
-          )}
-          <div className="card-actions justify-center">
-            <button className="btn btn-primary" onClick={handleLogin}>Login</button>
-          </div>
-          <p className="text-center text-sm mt-2">
+
+          {error && <div className="text-red-400 text-sm mt-4">{error}</div>}
+
+          <button
+            className="btn w-full mt-6 bg-[#17181d] border border-slate-700 text-slate-100 hover:bg-[#1d1f27]"
+            onClick={handleLogin}
+            disabled={loading}
+          >
+            {loading ? "Logging in..." : "Login ->"}
+          </button>
+
+          <p className="text-center text-sm mt-5 text-slate-400">
             New user?{" "}
-            <Link to="/signup" className="link link-primary">
+            <Link to="/signup" className="text-slate-200 hover:text-white underline">
               Signup
             </Link>
           </p>

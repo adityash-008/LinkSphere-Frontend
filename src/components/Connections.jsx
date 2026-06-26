@@ -3,6 +3,13 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { BASE_URL } from "../utils/constants";
+import {
+  getAvatarSrc,
+  getConnectionDisplayName,
+  getConnectionIdentifier,
+  getFallbackPhoto,
+  normalizeConnectionsPayload,
+} from "../utils/connectionHelpers";
 
 const Connections = () => {
   const navigate = useNavigate();
@@ -10,28 +17,6 @@ const Connections = () => {
   const [connections, setConnections] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  const resolveImageSrc = (value) => {
-    if (!value) return "";
-    const trimmed = value.trim();
-    if (
-      trimmed.startsWith("http://") ||
-      trimmed.startsWith("https://") ||
-      trimmed.startsWith("data:") ||
-      trimmed.startsWith("blob:")
-    ) {
-      return trimmed;
-    }
-    if (trimmed.startsWith("//")) {
-      return `https:${trimmed}`;
-    }
-    const looksLikeDomain = /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}([/:?#].*)?$/.test(trimmed);
-    if (looksLikeDomain) {
-      return `https://${trimmed}`;
-    }
-    const normalizedPath = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
-    return `${BASE_URL}${normalizedPath}`;
-  };
 
   useEffect(() => {
     const fetchConnections = async () => {
@@ -43,19 +28,7 @@ const Connections = () => {
         });
 
         const payload = res?.data?.data ?? res?.data?.connections ?? res?.data ?? [];
-        const list = Array.isArray(payload) ? payload : [];
-
-        const normalized = list
-          .map((item) => {
-            if (item?.firstName) return item;
-            const fromUser = item?.fromUserId;
-            const toUser = item?.toUserId;
-            if (fromUser && toUser && loggedInUser?._id) {
-              return fromUser?._id === loggedInUser._id ? toUser : fromUser;
-            }
-            return toUser || fromUser || item?.user || item?.connection || null;
-          })
-          .filter(Boolean);
+        const normalized = normalizeConnectionsPayload(payload, loggedInUser?._id);
 
         setConnections(normalized);
       } catch (err) {
@@ -76,49 +49,34 @@ const Connections = () => {
   const emptyState = useMemo(() => !loading && !error && connections.length === 0, [loading, error, connections.length]);
 
   if (loading) {
-    return <div className="max-w-5xl mx-auto px-4 py-10 text-center">Loading connections...</div>;
+    return <div className="max-w-5xl mx-auto px-4 py-10 text-center text-slate-300">Loading connections...</div>;
   }
 
   if (error) {
-    return <div className="max-w-5xl mx-auto px-4 py-10 text-center text-red-500">{error}</div>;
+    return <div className="max-w-5xl mx-auto px-4 py-10 text-center text-red-400">{error}</div>;
   }
 
   if (emptyState) {
-    return <div className="max-w-5xl mx-auto px-4 py-10 text-center">No connections yet.</div>;
+    return <div className="max-w-5xl mx-auto px-4 py-10 text-center text-slate-400">No connections yet.</div>;
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-4">
-      <h1 className="text-xl font-bold mb-3 text-center text-base-content">Connections</h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+    <div className="max-w-5xl mx-auto px-2 py-2">
+      <h1 className="text-3xl font-semibold mb-2 text-center text-slate-100">Connections</h1>
+      <p className="text-center text-sm text-slate-400 mb-6">People already in your network</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {connections.map((user, idx) => {
-          const normalizedGender = (user?.gender || "").toLowerCase();
-          const fallbackPhoto =
-            normalizedGender === "male"
-              ? "https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
-              : normalizedGender === "female"
-                ? "https://cdn-icons-png.flaticon.com/512/3135/3135789.png"
-                : "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp";
-          const dbPhoto =
-            user?.photoURL ||
-            user?.photoUrl ||
-            user?.profileImage ||
-            user?.photo ||
-            user?.avatar ||
-            user?.profilePic ||
-            "";
-          const avatarSrc =
-            !dbPhoto || dbPhoto.includes("creditcard.webp")
-              ? fallbackPhoto
-              : resolveImageSrc(dbPhoto);
-          const key = user?._id || user?.email || `${user?.firstName || "user"}-${idx}`;
+          const avatarSrc = getAvatarSrc(user);
+          const fallbackPhoto = getFallbackPhoto(user);
+          const connectionId = getConnectionIdentifier(user);
+          const key = connectionId || `${user?.firstName || "user"}-${idx}`;
 
           return (
             <div
               key={key}
-              className="w-full bg-slate-950/80 border border-slate-800 rounded-xl px-2.5 py-2 flex items-center gap-2.5 min-h-[80px]"
+              className="w-full bg-black/40 border border-slate-800 rounded-2xl px-3 py-3 flex items-center gap-3 min-h-[92px] shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
             >
-              <div className="w-10 h-10 rounded-full overflow-hidden bg-slate-800 flex-shrink-0">
+              <div className="w-12 h-12 rounded-full overflow-hidden bg-slate-800 flex-shrink-0">
                 <img
                   src={avatarSrc}
                   alt="connection"
@@ -129,8 +87,8 @@ const Connections = () => {
                 />
               </div>
               <div className="min-w-0">
-                <h2 className="text-base font-bold leading-tight">
-                  {(user?.firstName || "") + " " + (user?.lastName || "")}
+                <h2 className="text-base font-semibold text-slate-100 leading-tight">
+                  {getConnectionDisplayName(user)}
                 </h2>
                 {user?.age && user?.gender && (
                   <p className="text-xs text-slate-300 mt-1">{user.age + ", " + user.gender}</p>
@@ -141,9 +99,16 @@ const Connections = () => {
               </div>
               <button
                 type="button"
-                className="ml-auto w-8 h-8 rounded-full border border-slate-700 bg-slate-900/60 text-slate-300 flex items-center justify-center hover:bg-slate-800"
-                aria-label="Chat (coming soon)"
-                title="Chat (coming soon)"
+                onClick={() => {
+                  if (!connectionId) return;
+                  navigate(`/chat/${encodeURIComponent(connectionId)}`, {
+                    state: { connection: user },
+                  });
+                }}
+                disabled={!connectionId}
+                className="ml-auto w-9 h-9 rounded-full border border-slate-700 bg-slate-900/60 text-slate-300 flex items-center justify-center hover:bg-slate-800"
+                aria-label={`Open chat with ${getConnectionDisplayName(user)}`}
+                title={`Open chat with ${getConnectionDisplayName(user)}`}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

@@ -8,6 +8,7 @@ import { Provider } from "react-redux";
 import appStore from "./utils/appStore";
 import Connections from "./components/Connections";
 import Requests from "./components/Requests";
+import Chat from "./components/Chat";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
           <Route path="profile" element={<Navigate to="/profile/edit" replace />} />
           <Route path="profile/edit" element={<Profile />} />
           <Route path="connections" element={<Connections />} />
+          <Route path="chat/:connectionId" element={<Chat />} />
           <Route path="requests" element={<Requests />} />
         </Route>
       </Routes>

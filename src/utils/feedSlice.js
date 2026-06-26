@@ -5,8 +5,8 @@ const feedSlice = createSlice({
     name: "feed",
     initialState: null,
     reducers: {
-        addFeed: (state,action) => action.payload,
-        removeFeed: (state, action) => null
+        addFeed: (state, action) => action.payload,
+        removeFeed: () => null
     },
 });
 
