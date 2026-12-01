@@ -43,6 +43,48 @@ flowchart TD
 
 The frontend and backend are maintained in separate repositories and deployed independently on Render.
 
+
+## Project Structure
+
+```text
+LinkSphere-Frontend/
+├── public/                    # Static assets and branding
+├── src/
+│   ├── components/
+│   │   ├── Body.jsx           # Main application layout
+│   │   ├── Chat.jsx           # Real-time messaging
+│   │   ├── Connections.jsx    # User connections
+│   │   ├── EditProfile.jsx    # Profile editing
+│   │   ├── Feed.jsx           # User discovery feed
+│   │   ├── Footer.jsx         # Application footer
+│   │   ├── Login.jsx          # User login
+│   │   ├── NavBar.jsx         # Navigation bar
+│   │   ├── Profile.jsx        # User profile
+│   │   ├── Requests.jsx       # Connection requests
+│   │   ├── Signup.jsx         # User registration
+│   │   └── UserCard.jsx       # User card component
+│   ├── utils/
+│   │   ├── appStore.js        # Redux store
+│   │   ├── connectionHelpers.js
+│   │   ├── constants.js       # API configuration
+│   │   ├── feedSlice.js       # Feed state management
+│   │   ├── socket.js          # Socket.IO configuration
+│   │   └── userSlice.js       # User state management
+│   ├── App.jsx                # Root component
+│   ├── index.css              # Global styles
+│   └── main.jsx               # Application entry point
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package.json
+├── package-lock.json
+├── postcss.config.js
+├── tailwind.config.js
+├── vite.config.js
+└── README.md
+```
+
+
 ## Getting Started
 
 ### Prerequisites
