@@ -1,272 +1,114 @@
+
 # LinkSphere
 
-```{=html}
-<p align="center">
-```
-`<img src="./public/linksphere-logo-transparent.png" alt="LinkSphere Logo" width="420"/>`{=html}
-```{=html}
-</p>
-```
-```{=html}
-<h3 align="center">
-```
-Connect. Chat. Collaborate.
-```{=html}
-</h3>
-```
-```{=html}
-<p align="center">
-```
-A full-stack MERN social networking platform where users can connect,
-chat in real time, and build meaningful professional relationships.
-```{=html}
-</p>
-```
+A full-stack networking platform built using the MERN stack that enables users to discover people, build connections, manage profiles, and communicate in real time.
 
-------------------------------------------------------------------------
+[![Live Demo](https://img.shields.io/badge/Live-Demo-22c55e?style=for-the-badge)](https://linksphere-frontend-by5g.onrender.com/)
+[![Backend](https://img.shields.io/badge/Backend-Repository-181717?style=for-the-badge&logo=github)](https://github.com/adityash-008/LinkSphere-Backend)
 
-## 📑 Table of Contents
+## Tech Stack
 
--   About
--   Features
--   Tech Stack
--   Architecture
--   Project Structure
--   Getting Started
--   Environment Variables
--   API Overview
--   Screenshots
--   Future Enhancements
--   Author
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Redux](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![DaisyUI](https://img.shields.io/badge/DaisyUI-5A0EF8?style=for-the-badge&logo=daisyui&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Socket.io](https://img.shields.io/badge/Socket.io-010101?style=for-the-badge&logo=socket.io&logoColor=white)
+![Axios](https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white)
 
-------------------------------------------------------------------------
+## Overview
 
-# 📖 About
+LinkSphere is a full-stack networking application designed to simplify user discovery, connection management, and real-time communication.
 
-**LinkSphere** is a full-stack MERN social networking platform built as
-a **solo project** over **2 months**. It enables users to discover new
-people, send connection requests, build meaningful connections, and
-communicate through secure real-time messaging.
+The frontend is built with React and Vite, uses Redux Toolkit for state management, and communicates with a Node.js and Express backend through REST APIs and Socket.IO.
 
-The application focuses on secure authentication using **JWT + HTTP-only
-cookies**, password hashing with **bcrypt**, real-time communication
-using **Socket.IO**, and a modern UI built with **React**, **Tailwind
-CSS**, and **DaisyUI**.
+## Key Features
 
-------------------------------------------------------------------------
+- **Secure Authentication:** User registration and login using JWT-based authentication.
+- **User Discovery:** Discover and explore other users on the platform.
+- **Connection Requests:** Send, accept, and reject connection requests.
+- **Profile Management:** View and manage personal profiles.
+- **Real-Time Messaging:** Communicate with connected users using Socket.IO.
+- **State Management:** Centralized application state using Redux Toolkit.
 
-# ✨ Features
+## System Architecture
 
-## 🔐 Secure Authentication
-
--   Email & Password authentication
--   JWT with HTTP-only cookies
--   Password hashing using bcrypt
--   Protected routes
-
-## 👤 Smart User Feed
-
--   Personalized feed
--   Hides existing connections
--   Hides pending requests
--   Prevents duplicate interactions
-
-## 🤝 Connection Management
-
--   Send requests
--   Accept / Reject requests
--   View pending requests
--   View connections
--   Prevent duplicate requests
-
-## 💬 Real-Time Chat
-
--   One-to-one messaging
--   Socket.IO powered
--   Only connected users can chat
-
-## 📝 Profile Management
-
--   Edit profile
--   Name
--   Photo
--   Age
--   Gender
--   Bio
--   Skills
-
-## 🎨 Modern UI
-
--   React
--   Tailwind CSS
--   DaisyUI
--   Light/Dark Theme
--   Desktop optimized
-
-## ✅ Validation
-
--   Client-side validation
--   Server-side validation
--   Meaningful error messages
-
-------------------------------------------------------------------------
-
-# 🛠 Tech Stack
-
-  Category          Technologies
-  ----------------- -------------------------------------------
-  Frontend          React, React Router, Redux Toolkit, Axios
-  Styling           Tailwind CSS, DaisyUI
-  Backend           Node.js, Express.js
-  Database          MongoDB, Mongoose
-  Authentication    JWT, HTTP-only Cookies, bcrypt
-  Real-time         Socket.IO
-  Version Control   Git, GitHub
-
-------------------------------------------------------------------------
-
-# 🏗 Architecture
-
-``` text
-React + Redux Toolkit
-        │
-      Axios
-        │
-Node.js + Express
-        │
-JWT Authentication
-        │
- Socket.IO
-        │
- MongoDB + Mongoose
+```mermaid
+flowchart TD
+    A[User / Browser] --> B[React Frontend]
+    B <-->|REST API / Axios| C[Node.js + Express]
+    B <-->|Socket.IO| C
+    C <-->|Mongoose| D[(MongoDB)]
 ```
 
-------------------------------------------------------------------------
+The frontend and backend are maintained in separate repositories and deployed independently on Render.
 
-# 📂 Project Structure
+## Getting Started
 
-## Frontend
+### Prerequisites
 
-``` text
-src/
- ├── components/
- ├── utils/
- ├── App.jsx
- ├── main.jsx
- └── index.css
+- Node.js
+- npm
+- Git
+- Running LinkSphere backend
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/adityash-008/LinkSphere-Frontend.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd LinkSphere-Frontend
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL displayed in your terminal.
+
+Make sure the backend is running and the frontend API configuration points to the correct backend URL.
+
+### Production Build
+
+```bash
+npm run build
 ```
 
-## Backend
+## Deployment
 
-``` text
-src/
- ├── config/
- ├── controllers/
- ├── middlewares/
- ├── models/
- ├── routes/
- ├── utils/
- └── app.js
-```
+The application is deployed on Render.
 
-------------------------------------------------------------------------
+- [Live Application](https://linksphere-frontend-by5g.onrender.com/)
+- [Backend Repository](https://github.com/adityash-008/LinkSphere-Backend)
 
-# 🚀 Getting Started
+Note: The application may take some time to load if the hosting service is waking up from inactivity.
 
-``` bash
-git clone https://github.com/adityash-008/LinkSphere-Frontend
-cd LinkSphere-Frontend
-npm install
-npm run dev
-```
+## Backend Technologies
 
-Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT
+- Socket.IO
 
-``` bash
-git clone https://github.com/adityash-008/LinkSphere-Backend
-cd LinkSphere-Backend
-npm install
-npm start
-```
-
-------------------------------------------------------------------------
-
-# ⚙ Environment Variables
-
-Backend `.env`
-
-``` env
-PORT=
-MONGODB_URI=
-JWT_SECRET=
-CLIENT_URL=
-```
-
-Frontend `.env`
-
-``` env
-VITE_BASE_URL=
-```
-
-------------------------------------------------------------------------
-
-# 🔌 API Overview
-
--   Authentication
-    -   Login
-    -   Signup
-    -   Logout
--   Profile
-    -   View Profile
-    -   Edit Profile
--   Feed
-    -   User Feed
--   Requests
-    -   Send Request
-    -   Review Request
-    -   Pending Requests
--   Connections
-    -   My Connections
--   Chat
-    -   Real-time Messaging
-
-------------------------------------------------------------------------
-
-# 📸 Screenshots
-
-Add screenshots here:
-
--   Login
--   Signup
--   Feed
--   Profile
--   Edit Profile
--   Connection Requests
--   Connections
--   Chat
--   Theme
-
-------------------------------------------------------------------------
-
-# 🔮 Future Enhancements
-
--   Mobile responsiveness
--   Loading indicators
--   Toast notifications
--   Media sharing in chat
--   Cloud image uploads
--   Group chat
--   Push notifications
-
-------------------------------------------------------------------------
-
-# 👨‍💻 Author
+## Author
 
 **Aditya Sharma**
 
--   GitHub: https://github.com/adityash-008
--   LinkedIn: https://www.linkedin.com/in/aditya-sharma-27135b329/
-
-------------------------------------------------------------------------
-
-⭐ If you like this project, consider giving it a star.
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github)](https://github.com/adityash-008)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aditya-sharma-27135b329/)
